@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --color-cinema-bg: #07080c;
+  --color-cinema-surface: #0f1219;
+  --color-cinema-elevated: #161b26;
+  --color-cinema-accent: #f59e0b;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: #07080c;
+  color: #f5f5f7;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #07080c;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.08), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 10%, rgba(99, 102, 241, 0.05), transparent 60%);
+  color: #f5f5f7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Shimmer effect for loading skeletons */
+@keyframes cinema-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.cinema-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: cinema-shimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-skeleton {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal movie shelves */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Refined dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.45);
+}
